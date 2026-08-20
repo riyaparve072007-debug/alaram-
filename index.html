@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#172554" />
+    <title>Alarm Clock</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="clock-card" aria-labelledby="app-title">
+        <p class="eyebrow">Your personal timekeeper</p>
+        <h1 id="app-title">Alarm Clock</h1>
+
+        <time id="current-time" class="current-time" aria-live="off">00:00:00</time>
+        <p id="current-date" class="current-date">Loading date…</p>
+
+        <form id="alarm-form" class="alarm-form">
+          <label for="alarm-time">Set an alarm</label>
+          <div class="alarm-controls">
+            <div class="time-picker" role="group" aria-label="Alarm time">
+              <input id="alarm-hour" name="alarm-hour" type="number" min="1" max="12" value="7" inputmode="numeric" aria-label="Hour" required />
+              <span aria-hidden="true">:</span>
+              <input id="alarm-minute" name="alarm-minute" type="number" min="0" max="59" value="00" inputmode="numeric" aria-label="Minute" required />
+              <select id="alarm-period" name="alarm-period" aria-label="AM or PM">
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+              </select>
+              <input id="alarm-time" name="alarm-time" type="hidden" />
+            </div>
+            <button id="set-alarm" type="submit">Add alarm</button>
+          </div>
+          <label class="ringtone-label" for="ringtone">Ringtone</label>
+          <select id="ringtone" name="ringtone">
+            <option value="classic">Classic bell</option>
+            <option value="gentle">Gentle chime</option>
+            <option value="urgent">Urgent alert</option>
+            <option value="morning">Morning melody</option>
+            <option value="digital">Digital pulse</option>
+            <option value="siren">Siren</option>
+            <option value="low">Low tone</option>
+            <option value="cosmic">Cosmic echo</option>
+            <option value="sparkle">Sparkle chime</option>
+            <option value="arcade">Arcade alarm</option>
+          </select>
+          <div class="settings-grid">
+            <div>
+              <label for="alarm-label">Alarm name</label>
+              <input id="alarm-label" name="alarm-label" type="text" maxlength="30" placeholder="For example: Wake up" />
+            </div>
+            <div>
+              <label for="volume">Volume <output id="volume-value" for="volume">60%</output></label>
+              <input id="volume" name="volume" type="range" min="10" max="100" value="60" />
+            </div>
+          </div>
+          <label class="check-setting" for="repeat-daily">
+            <input id="repeat-daily" name="repeat-daily" type="checkbox" />
+            Repeat every day
+          </label>
+          <fieldset class="day-settings">
+            <legend>Repeat on selected days</legend>
+            <div class="day-options">
+              <label><input type="checkbox" name="repeat-day" value="1" /> Mon</label>
+              <label><input type="checkbox" name="repeat-day" value="2" /> Tue</label>
+              <label><input type="checkbox" name="repeat-day" value="3" /> Wed</label>
+              <label><input type="checkbox" name="repeat-day" value="4" /> Thu</label>
+              <label><input type="checkbox" name="repeat-day" value="5" /> Fri</label>
+              <label><input type="checkbox" name="repeat-day" value="6" /> Sat</label>
+              <label><input type="checkbox" name="repeat-day" value="0" /> Sun</label>
+            </div>
+          </fieldset>
+          <div class="settings-grid extra-settings">
+            <div>
+              <label for="snooze-minutes">Snooze length</label>
+              <select id="snooze-minutes" name="snooze-minutes">
+                <option value="5">5 minutes</option>
+                <option value="10">10 minutes</option>
+                <option value="15">15 minutes</option>
+              </select>
+            </div>
+            <label class="check-setting vibration-setting" for="vibrate-alarm">
+              <input id="vibrate-alarm" name="vibrate-alarm" type="checkbox" />
+              Vibrate when ringing
+            </label>
+          </div>
+        </form>
+
+        <div id="alarm-status" class="alarm-status" role="status" aria-live="polite">
+          No alarms are set.
+        </div>
+
+        <ul id="alarm-list" class="alarm-list" aria-label="Your alarms"></ul>
+
+        <button id="clear-alarm" class="clear-button" type="button" disabled>
+          Clear all alarms
+        </button>
+      </section>
+    </main>
+
+    <div id="alarm-dialog" class="alarm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialog-title" hidden>
+      <div class="dialog-content">
+        <p class="dialog-icon" aria-hidden="true">⏰</p>
+        <h2 id="dialog-title">Alarm ringing!</h2>
+        <p id="dialog-message"></p>
+        <p>It’s time for your alarm.</p>
+        <button id="snooze-alarm" class="snooze-button" type="button">Snooze</button>
+        <button id="dismiss-alarm" type="button" autofocus>Dismiss</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

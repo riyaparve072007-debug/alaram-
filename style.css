@@ -1,0 +1,106 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #eaf0ff;
+  color: #172554;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top left, #bfdbfe, transparent 38%), linear-gradient(135deg, #eff6ff, #e0e7ff);
+}
+
+button, input, select { font: inherit; }
+
+button {
+  border: 0;
+  border-radius: 0.7rem;
+  padding: 0.85rem 1.1rem;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+button:hover { transform: translateY(-1px); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+button:disabled { cursor: not-allowed; opacity: 0.5; transform: none; }
+
+.app-shell { width: min(100% - 2rem, 35rem); padding: 1rem 0; }
+
+.clock-card {
+  padding: clamp(1.5rem, 6vw, 3rem);
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 1.5rem 3.5rem rgba(30, 64, 175, 0.18);
+}
+
+.eyebrow { margin: 0; color: #475569; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+h1 { margin: 0.35rem 0 1.75rem; font-size: clamp(2rem, 8vw, 3rem); }
+.current-time { display: block; font-variant-numeric: tabular-nums; font-size: clamp(2.8rem, 13vw, 5rem); font-weight: 800; letter-spacing: -0.07em; line-height: 1; }
+.current-date { margin: 0.8rem 0 2rem; color: #475569; }
+
+.alarm-form { text-align: left; }
+.alarm-form label { display: block; margin-bottom: 0.5rem; font-weight: 700; }
+.alarm-controls { display: flex; gap: 0.65rem; }
+.time-picker { display: flex; align-items: center; gap: 0.35rem; min-width: 0; flex: 1; }
+.time-picker input, .time-picker select { min-width: 0; border: 2px solid #cbd5e1; border-radius: 0.7rem; padding: 0.75rem 0.45rem; color: #172554; background: #fff; }
+#alarm-hour, #alarm-minute { width: 4.25rem; text-align: center; }
+#alarm-period { width: 4.5rem; }
+.time-picker span { font-size: 1.25rem; font-weight: 800; }
+.ringtone-label { display: block; margin: 1rem 0 0.5rem; font-weight: 700; }
+#ringtone { width: 100%; border: 2px solid #cbd5e1; border-radius: 0.7rem; padding: 0.75rem; color: #172554; background: #fff; }
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-top: 1rem; }
+.settings-grid label { display: flex; justify-content: space-between; gap: 0.5rem; }
+#alarm-label { width: 100%; border: 2px solid #cbd5e1; border-radius: 0.7rem; padding: 0.75rem; color: #172554; background: #fff; }
+#volume { width: 100%; margin-top: 0.5rem; accent-color: #1d4ed8; }
+#volume-value { color: #475569; font-weight: 500; }
+.check-setting { display: flex !important; align-items: center; gap: 0.55rem; margin-top: 1rem; cursor: pointer; }
+.check-setting input { width: 1.1rem; height: 1.1rem; accent-color: #1d4ed8; }
+.day-settings { margin: 1rem 0 0; padding: 0; border: 0; }
+.day-settings legend { margin-bottom: 0.5rem; font-weight: 700; }
+.day-options { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.day-options label { display: flex; align-items: center; gap: 0.25rem; padding: 0.45rem 0.55rem; border: 1px solid #cbd5e1; border-radius: 0.5rem; font-size: 0.85rem; cursor: pointer; }
+.day-options input { accent-color: #1d4ed8; }
+.extra-settings { align-items: end; }
+.extra-settings select { width: 100%; border: 2px solid #cbd5e1; border-radius: 0.7rem; padding: 0.75rem; background: #fff; }
+.vibration-setting { margin: 0; min-height: 3rem; }
+#set-alarm, #dismiss-alarm { color: #fff; background: #1d4ed8; box-shadow: 0 0.5rem 1rem rgba(29, 78, 216, 0.22); }
+#set-alarm:hover, #dismiss-alarm:hover { background: #1e40af; }
+.alarm-status { min-height: 1.5rem; margin: 1.4rem 0 0.75rem; color: #334155; }
+.alarm-status.is-set { color: #166534; font-weight: 700; }
+.alarm-list { display: grid; gap: 0.7rem; margin: 0; padding: 0; list-style: none; text-align: left; }
+.alarm-item { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.8rem 0.9rem; border-radius: 0.8rem; background: #eff6ff; }
+.alarm-item-time { display: block; font-size: 1.2rem; font-weight: 800; }
+.alarm-item-detail { color: #475569; font-size: 0.85rem; }
+.remove-alarm { flex: none; padding: 0.55rem 0.7rem; color: #b91c1c; background: #fee2e2; }
+.clear-button { color: #b91c1c; background: transparent; }
+.clear-button:hover { background: #fef2f2; }
+
+.alarm-dialog { position: fixed; inset: 0; display: grid; place-items: center; padding: 1rem; background: rgba(15, 23, 42, 0.62); }
+/* Keep the modal out of the page until JavaScript deliberately opens it. */
+.alarm-dialog[hidden] { display: none; }
+.dialog-content { width: min(100%, 25rem); padding: 2rem; border-radius: 1.25rem; text-align: center; background: #fff; box-shadow: 0 1rem 3rem rgba(15, 23, 42, 0.35); }
+.dialog-icon { margin: 0; font-size: 3.5rem; }
+.dialog-content h2 { margin: 0.4rem 0; }
+.dialog-content p { color: #475569; }
+.dialog-content button { margin-top: 0.8rem; }
+.snooze-button { color: #1e40af; background: #dbeafe; margin-right: 0.5rem !important; }
+
+@media (max-width: 420px) {
+  .alarm-controls { flex-direction: column; }
+  .alarm-controls button { width: 100%; }
+  .time-picker { justify-content: center; }
+  .settings-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
